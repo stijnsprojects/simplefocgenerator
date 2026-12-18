@@ -1,0 +1,52 @@
+a {
+    color: inherit;
+    text-decoration: inherit;
+}
+
+.main {
+    font-family: "Roboto", sans-serif;
+    line-height: 120%;
+}
+
+.foc {
+    color: #0099da;
+}
+
+.space {
+    margin-bottom: 3px;
+}
+
+.left {
+    margin-left: 10px;
+}
+
+.paperclip {
+    height: 18px;
+}
+
+.newversion {
+    margin: 12px 0;
+    padding: 10px 14px;
+    border: 2px solid #0099da;
+    border-radius: 6px;
+    max-width: 1078px;
+}
+
+.newversion a {
+    font-weight: bold;
+    text-decoration: underline;
+    color: #0099da;
+}
+
+#code {
+    font-size: 16px;
+    padding: 10px;
+    border: 1px solid black;
+    width: 1078px;
+}
+
+#message {
+    width: 1082px;
+    height: 200px;
+    padding: 8px;
+}

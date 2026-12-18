@@ -1,0 +1,62 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sveltekit/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: ./sveltekit
+
+      - name: Build site
+        run: npm run build
+        working-directory: ./sveltekit
+
+      - name: Warn if the offline EXE is stale
+        run: |
+          if [ ! -f release/SimpleFOCGenerator.exe ]; then
+            echo "::warning::release/SimpleFOCGenerator.exe is missing - run 'npm run build:exe' and commit it"
+            exit 0
+          fi
+          src_ts=$(git log -1 --format=%ct -- sveltekit/src sveltekit/static sveltekit/package.json sveltekit/svelte.config.js || true)
+          exe_ts=$(git log -1 --format=%ct -- release/SimpleFOCGenerator.exe || true)
+          if [ "${src_ts:-0}" -gt "${exe_ts:-0}" ]; then
+            echo "::warning::Frontend sources changed after release/SimpleFOCGenerator.exe was built - run 'npm run build:exe' and commit the new EXE"
+          fi
+
+      - name: Assemble site (site at root, V1 in /v1/, EXE at root)
+        run: |
+          rm -rf site
+          cp -r sveltekit/build site
+          cp -r v1 site/v1
+          if [ -f release/SimpleFOCGenerator.exe ]; then
+            cp release/SimpleFOCGenerator.exe site/SimpleFOCGenerator.exe
+          else
+            echo "::warning::release/SimpleFOCGenerator.exe is missing - the offline download link will 404"
+          fi
+          cp THIRD-PARTY-NOTICES.md site/THIRD-PARTY-NOTICES.md
+          touch site/.nojekyll
+
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
+          enable_jekyll: false

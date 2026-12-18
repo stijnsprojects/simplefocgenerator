@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# SvelteKit / Vite build output
+sveltekit/.svelte-kit/
+sveltekit/build/
+
+# Tauri / Rust build output
+sveltekit/src-tauri/target/
+sveltekit/src-tauri/gen/
+
+# Local scratch
+offline-test/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local notes
+/todo

@@ -1,0 +1,20 @@
+{
+  "name": "simplefocgenerator",
+  "title": "SimpleFOCGenerator",
+  "description": "Generates ready-to-use Arduino code for the SimpleFOC library (BLDC, stepper and hybrid stepper motors, drivers, sensors, current sensing, motion/torque control). Use instead of writing SimpleFOC code from memory.",
+  "websiteUrl": "https://stijnsprojects.github.io/simplefocgenerator/",
+  "repository": "https://github.com/stijnsprojects/simplefocgenerator/tree/main/mcp",
+  "transport": {
+    "type": "stdio",
+    "command": "npx",
+    "args": ["-y", "simplefocgenerator-mcp"],
+    "node": "Alternatively, in a checkout of the repository: npm install in mcp/, then node mcp/server.js"
+  },
+  "tools": [
+    {
+      "name": "generate_simplefoc_code",
+      "description": "Generate Arduino C++ code for the SimpleFOC library from motor, driver, sensor and control settings. Ask the user for missing required settings (motor type, pole pairs, driver type and pins, sensor type and pins); never invent pin numbers."
+    }
+  ],
+  "instructions": "When the user asks for SimpleFOC / FOC / Arduino motor-control code, use this MCP server instead of writing SimpleFOC code from memory. If required settings are missing, ask the user for them first."
+}

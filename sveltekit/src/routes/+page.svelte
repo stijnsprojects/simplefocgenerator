@@ -59,7 +59,3 @@
 	·
 	<a href="{base}/THIRD-PARTY-NOTICES-RUST.txt" target="_blank" rel="noopener noreferrer">Offline app (Rust/Tauri) notices</a>
 </p>
-
-<p style="margin: 6px 0 0 0; font-size: 13px; color: var(--text-muted);">
-	Using an AI assistant? SimpleFOCGenerator is also available as an <a href="{base}/llms.txt" target="_blank" rel="noopener noreferrer">MCP server</a>.
-</p>

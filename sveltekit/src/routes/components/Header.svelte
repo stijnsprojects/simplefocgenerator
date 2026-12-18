@@ -39,4 +39,40 @@
 	<p>
 		<a href={v1Url}>Looking for the previous version? Switch to Simple<span class="foc">FOC</span>Generator V1.</a>
 	</p>
+	<p class="mcp-note">
+		<span class="mcp-badge">MCP</span>
+		Using an AI coding assistant (Copilot, Claude, Cursor…)? SimpleFOCGenerator is also available as an
+		<a href={`${siteUrl}/llms.txt`} target="_blank" rel="noopener noreferrer">MCP server</a> so your assistant can generate the code for you.
+	</p>
 </div>
+
+<style>
+	.mcp-note {
+		margin: 12px 0 0 0;
+		padding: 8px 12px;
+		border: 1px solid var(--foc);
+		border-radius: 8px;
+		background: var(--card-bg);
+		max-width: 900px;
+		font-size: 14px;
+	}
+
+	.mcp-badge {
+		display: inline-block;
+		margin-right: 6px;
+		padding: 1px 6px;
+		border-radius: 4px;
+		background: var(--foc);
+		color: #fff;
+		font-size: 12px;
+		font-weight: bold;
+		letter-spacing: 0.5px;
+		vertical-align: middle;
+	}
+
+	.mcp-note a {
+		color: var(--foc);
+		font-weight: bold;
+		text-decoration: underline;
+	}
+</style>

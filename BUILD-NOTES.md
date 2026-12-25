@@ -120,24 +120,33 @@ SimpleFOCGenerator V1 links back to SimpleFOCGenerator at `https://stijnsproject
 generator as the tool `generate_simplefoc_code`. It shares the site's code generation logic: the
 canonical file is `sveltekit/src/lib/codegen.js`, and `mcp/lib/codegen.js` is a synced copy.
 
+Published as [`simplefocgenerator-mcp`](https://www.npmjs.com/package/simplefocgenerator-mcp) on
+npm (run with `npx -y simplefocgenerator-mcp`) and listed in the official MCP Registry as
+`io.github.stijnsprojects/simplefocgenerator`. Releases `1.0.1` and `1.0.2` were published by
+`.github/workflows/publish-mcp.yml` via Trusted Publishing (provenance attached); `1.0.0` was the
+manual first publish. `mcp/server.js` reports the version from `package.json`.
+
 ```powershell
 cd mcp
 npm install
 npm run sync:codegen     # after changing sveltekit/src/lib/codegen.js
 npm start                # node server.js (stdio)
+npm run smoke            # stdio smoke test of the local server
+npm run check:release    # verify package.json, server.json and synced codegen before a release
 ```
 
 Discovery for AI assistants:
 
-- repo root `.vscode/mcp.json` (VS Code) and `.mcp.json` (Claude Code)
+- repo root `.vscode/mcp.json` (VS Code) and `.mcp.json` (Claude Code) — run the checkout locally
 - `sveltekit/static/llms.txt` → served at `/simplefocgenerator/llms.txt` (linked from the site footer)
 - `sveltekit/static/mcp.json` → machine-readable server descriptor
-- `mcp/server.json` → manifest for the official MCP registry (publish after `npm publish` in `mcp/`)
+- npm package page and `mcp/server.json` → manifest for the official MCP registry
 
 See `mcp/README.md` for client configuration snippets and `mcp/PUBLISHING.md` for the npm
-release process: first publish, Trusted Publishing via `.github/workflows/publish-mcp.yml`
-(triggered by `mcp-v*` tags) and the official MCP Registry. The website build picks up
-`llms.txt` / `mcp.json` automatically because they live in `sveltekit/static/`.
+release process: releasing a new version, Trusted Publishing via `.github/workflows/publish-mcp.yml`
+(triggered by `mcp-v*` tags), the MCP Registry steps, and the attribution/authentication rules
+for AI assistants. The website build picks up `llms.txt` / `mcp.json` automatically because they
+live in `sveltekit/static/` (a push to `main` redeploys the site).
 
 ## Third-party licenses
 

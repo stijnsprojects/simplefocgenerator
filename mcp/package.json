@@ -17,6 +17,8 @@
     "start": "node server.js",
     "sync:codegen": "node scripts/sync-codegen.mjs",
     "check:release": "node scripts/check-release.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "smoke:published": "node scripts/smoke-test.mjs --published",
     "prepack": "node scripts/sync-codegen.mjs",
     "prepublishOnly": "node scripts/check-release.mjs"
   },

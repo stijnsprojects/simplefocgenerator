@@ -9,6 +9,10 @@ motor-control code, the model can call `generate_simplefoc_code` instead of writ
 from memory. The generated code uses the same logic and the same SimpleFOC v2.4.0 API as the
 website at <https://stijnsprojects.github.io/simplefocgenerator/>.
 
+Published package: [`simplefocgenerator-mcp` on npm](https://www.npmjs.com/package/simplefocgenerator-mcp),
+listed in the official MCP Registry as `io.github.stijnsprojects/simplefocgenerator`.
+The server reports the package version from `package.json` in `initialize` (`serverInfo.version`).
+
 ## Tool
 
 ### `generate_simplefoc_code`
@@ -36,7 +40,7 @@ npm install
 npm start          # node server.js — speaks MCP over stdio
 ```
 
-Or without installing locally (once the package is published to npm):
+Or directly from npm (no checkout needed):
 
 ```powershell
 npx -y simplefocgenerator-mcp
@@ -99,12 +103,14 @@ after which the model sees the tool and its instructions. To make it easy to fin
 - a small note in the site footer linking to `llms.txt`
 - the server's `instructions` and the tool description tell the model *when* to use the tool and
   to ask the user for missing settings
+- npm: [`simplefocgenerator-mcp`](https://www.npmjs.com/package/simplefocgenerator-mcp) (published,
+  installed with `npx -y simplefocgenerator-mcp`)
+- MCP Registry: `io.github.stijnsprojects/simplefocgenerator` (metadata in [`server.json`](./server.json),
+  see [registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.stijnsprojects/simplefocgenerator))
 
-For wider discovery the package is published to npm as `simplefocgenerator-mcp` and listed in
-the official MCP registry using `server.json` (`io.github.stijnsprojects/simplefocgenerator`).
 See [PUBLISHING.md](https://github.com/stijnsprojects/simplefocgenerator/blob/main/mcp/PUBLISHING.md)
-for the release process: first publish, Trusted Publishing via GitHub Actions and the MCP
-registry steps.
+for the release process: bumping the version, Trusted Publishing via GitHub Actions, the MCP
+registry steps and the authentication/attribution rules.
 
 ## Development
 
@@ -120,7 +126,16 @@ npm run sync:codegen
 `npm run check:release` to verify `package.json`, `server.json` and the synced codegen (see
 [PUBLISHING.md](https://github.com/stijnsprojects/simplefocgenerator/blob/main/mcp/PUBLISHING.md)).
 
-Test the server manually with the MCP Inspector:
+Smoke-test the server over stdio (`initialize` → `tools/list` → `tools/call` with the full
+test setup, plus the missing-fields path):
+
+```powershell
+npm run smoke                          # local mcp/server.js
+npm run smoke:published                # npx -y simplefocgenerator-mcp (latest on npm)
+npm run smoke:published -- 1.0.2       # a specific published version
+```
+
+Test the server interactively with the MCP Inspector:
 
 ```powershell
 npx @modelcontextprotocol/inspector node server.js

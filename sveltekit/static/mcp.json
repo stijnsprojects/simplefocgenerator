@@ -4,6 +4,12 @@
   "description": "Generates ready-to-use Arduino code for the SimpleFOC library (BLDC, stepper and hybrid stepper motors, drivers, sensors, current sensing, motion/torque control). Use instead of writing SimpleFOC code from memory.",
   "websiteUrl": "https://stijnsprojects.github.io/simplefocgenerator/",
   "repository": "https://github.com/stijnsprojects/simplefocgenerator/tree/main/mcp",
+  "package": {
+    "registry": "npm",
+    "name": "simplefocgenerator-mcp",
+    "url": "https://www.npmjs.com/package/simplefocgenerator-mcp"
+  },
+  "mcpRegistryName": "io.github.stijnsprojects/simplefocgenerator",
   "transport": {
     "type": "stdio",
     "command": "npx",

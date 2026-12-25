@@ -3,7 +3,7 @@
   "name": "io.github.stijnsprojects/simplefocgenerator",
   "title": "SimpleFOCGenerator",
   "description": "Generates SimpleFOC Arduino code for BLDC and stepper motors, drivers, sensors and control.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://stijnsprojects.github.io/simplefocgenerator/",
   "repository": {
     "url": "https://github.com/stijnsprojects/simplefocgenerator",
@@ -15,7 +15,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "simplefocgenerator-mcp",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "transport": {
         "type": "stdio"
       }

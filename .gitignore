@@ -17,3 +17,11 @@ Thumbs.db
 
 # Local notes
 /todo
+
+# Never commit credentials or local npm config (tokens, registry auth)
+.npmrc
+.env
+.env.*
+
+# npm pack output (mcp/simplefocgenerator-mcp-*.tgz)
+*.tgz

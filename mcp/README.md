@@ -100,15 +100,11 @@ after which the model sees the tool and its instructions. To make it easy to fin
 - the server's `instructions` and the tool description tell the model *when* to use the tool and
   to ask the user for missing settings
 
-For wider discovery the package can be published to npm and listed in the official MCP registry:
-
-```powershell
-cd mcp
-npm publish                     # publishes simplefocgenerator-mcp
-npx @modelcontextprotocol/mcp-publisher publish   # uses server.json
-```
-
-(`server.json` in this folder is the registry manifest; the npm package directory is `mcp/`.)
+For wider discovery the package is published to npm as `simplefocgenerator-mcp` and listed in
+the official MCP registry using `server.json` (`io.github.stijnsprojects/simplefocgenerator`).
+See [PUBLISHING.md](https://github.com/stijnsprojects/simplefocgenerator/blob/main/mcp/PUBLISHING.md)
+for the release process: first publish, Trusted Publishing via GitHub Actions and the MCP
+registry steps.
 
 ## Development
 
@@ -120,7 +116,9 @@ cd mcp
 npm run sync:codegen
 ```
 
-`prepack` runs this automatically before `npm publish`.
+`prepack` runs this automatically before `npm pack` / `npm publish`. Before publishing, run
+`npm run check:release` to verify `package.json`, `server.json` and the synced codegen (see
+[PUBLISHING.md](https://github.com/stijnsprojects/simplefocgenerator/blob/main/mcp/PUBLISHING.md)).
 
 Test the server manually with the MCP Inspector:
 

@@ -13,8 +13,10 @@ Source files of the SimpleFOCGenerator — a browser-based code generator for th
 | `sveltekit/src/lib/codegen.js` | The shared code generator (used by the site and the MCP server). |
 | `v1/` | SimpleFOCGenerator V1 (previous version) — the old vanilla HTML/CSS/JS site. Served at `/v1/`. |
 | `mcp/` | MCP server that exposes SimpleFOCGenerator as a tool for AI assistants (`generate_simplefoc_code`). |
+| `mcp/PUBLISHING.md` | How the MCP server is released to npm and listed in the official MCP registry. |
 | `release/` | Built offline executable (`SimpleFOCGenerator.exe`); copied to the site root by the deploy workflow. |
 | `.github/workflows/deploy.yml` | Builds the site and publishes it, `v1/` and the EXE to the `gh-pages` branch. |
+| `.github/workflows/publish-mcp.yml` | Publishes `mcp/` to npm when a `mcp-v*` tag is pushed (see `mcp/PUBLISHING.md`). |
 | `THIRD-PARTY-NOTICES.md` | Licenses of the bundled third-party software (Roboto, highlight.js, Svelte, Tauri/Rust crates). |
 
 AI assistants can discover SimpleFOCGenerator through [llms.txt](https://stijnsprojects.github.io/simplefocgenerator/llms.txt) or the MCP server in [`mcp/`](./mcp/README.md).

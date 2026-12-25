@@ -37,6 +37,7 @@ You do **not** need to build or commit `sveltekit/build/` — it is git-ignored.
 | `sveltekit/src/**` or `sveltekit/static/**` | Push as-is (Actions builds the site). Also run `npm run build:exe` and commit `release/SimpleFOCGenerator.exe`, otherwise the offline download is stale (the workflow shows a warning if it is). |
 | `sveltekit/src-tauri/**` (EXE wrapper) | `npm run build:exe` and commit `release/SimpleFOCGenerator.exe` |
 | `sveltekit/src/lib/codegen.js` | Run `npm run sync:codegen` in `mcp/` so the MCP server uses the same logic |
+| `mcp/**` | Nothing for the site. To release the npm package, bump the version in `mcp/package.json` + `mcp/server.json` and push a `mcp-vX.Y.Z` tag (see `mcp/PUBLISHING.md`) |
 | `v1/**` | Rebuild `v1/SimpleFOCGenerator.zip` (see the SimpleFOCGenerator V1 section below) |
 | docs / workflow only | nothing |
 
@@ -133,8 +134,10 @@ Discovery for AI assistants:
 - `sveltekit/static/mcp.json` → machine-readable server descriptor
 - `mcp/server.json` → manifest for the official MCP registry (publish after `npm publish` in `mcp/`)
 
-See `mcp/README.md` for client configuration snippets and publishing steps. The website build
-picks up `llms.txt` / `mcp.json` automatically because they live in `sveltekit/static/`.
+See `mcp/README.md` for client configuration snippets and `mcp/PUBLISHING.md` for the npm
+release process: first publish, Trusted Publishing via `.github/workflows/publish-mcp.yml`
+(triggered by `mcp-v*` tags) and the official MCP Registry. The website build picks up
+`llms.txt` / `mcp.json` automatically because they live in `sveltekit/static/`.
 
 ## Third-party licenses
 

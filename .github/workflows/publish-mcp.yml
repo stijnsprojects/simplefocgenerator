@@ -1,0 +1,52 @@
+name: Publish MCP server to npm
+
+on:
+  push:
+    tags:
+      - 'mcp-v*'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Build and verify the package without publishing to npm'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm Trusted Publishing (OIDC)
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24' # npm CLI >= 11.5.1 is required for Trusted Publishing
+          package-manager-cache: false
+          # No registry-url on purpose: setup-node would add an _authToken=${NODE_AUTH_TOKEN}
+          # entry to .npmrc, which makes npm try token auth instead of the OIDC exchange.
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check release metadata
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/mcp-v* ]]; then
+            node scripts/check-release.mjs "${GITHUB_REF_NAME#mcp-v}"
+          else
+            node scripts/check-release.mjs
+          fi
+
+      - name: Build and verify package (npm publish --dry-run)
+        run: npm publish --dry-run
+
+      - name: Publish to npm
+        if: github.event_name == 'push' || inputs.dry_run == false
+        run: npm publish

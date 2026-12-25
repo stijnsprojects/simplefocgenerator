@@ -1,6 +1,7 @@
 {
   "name": "simplefocgenerator-mcp",
   "version": "1.0.0",
+  "mcpName": "io.github.stijnsprojects/simplefocgenerator",
   "description": "MCP server that generates SimpleFOC Arduino code using the SimpleFOCGenerator logic",
   "type": "module",
   "bin": {
@@ -15,7 +16,9 @@
   "scripts": {
     "start": "node server.js",
     "sync:codegen": "node scripts/sync-codegen.mjs",
-    "prepack": "node scripts/sync-codegen.mjs"
+    "check:release": "node scripts/check-release.mjs",
+    "prepack": "node scripts/sync-codegen.mjs",
+    "prepublishOnly": "node scripts/check-release.mjs"
   },
   "keywords": [
     "mcp",
@@ -29,7 +32,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/stijnsprojects/simplefocgenerator",
+    "url": "git+https://github.com/stijnsprojects/simplefocgenerator.git",
     "directory": "mcp"
   },
   "homepage": "https://stijnsprojects.github.io/simplefocgenerator/",

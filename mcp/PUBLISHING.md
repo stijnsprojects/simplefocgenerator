@@ -207,6 +207,7 @@ listed):
 | Trusted publisher configuration expired | It was not used within 2 days of creation. Delete it, add it again and publish within 2 days. |
 | `mcp-publisher`: "Registry validation failed for package" | The published npm version lacks `mcpName` matching `server.json` `name`, or the `server.json` `version` / `packages[0].version` does not match the npm version. |
 | `check:release` reports `lib/codegen.js` is out of date | Run `npm run sync:codegen` in `mcp/`. |
+| `0.0.0-stage` appears in the version list on npmjs.com | Placeholder npm creates when `npm stage publish` is used on a package that does not exist yet. It is harmless: `latest` and `npm install` resolve to the real release. To remove it (within 72 hours): `npm unpublish simplefocgenerator-mcp@0.0.0-stage`. |
 
 ## References
 

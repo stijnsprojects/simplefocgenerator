@@ -3,12 +3,14 @@
 // Exposes the same code generator as https://stijnsprojects.github.io/simplefocgenerator/
 // as an MCP tool so AI assistants can generate SimpleFOC code instead of writing it from memory.
 
+import { readFileSync } from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import * as z from 'zod/v4';
 import { buildCode, normalizeState } from './lib/codegen.js';
 
 const SITE_URL = 'https://stijnsprojects.github.io/simplefocgenerator/';
+const VERSION = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version;
 
 const value = (desc) => z.union([z.string(), z.number()]).optional().describe(desc);
 const flag = (desc) => z.boolean().optional().describe(desc);
@@ -177,7 +179,7 @@ function collectMissing(s) {
 
 function createServer() {
 	const server = new McpServer(
-		{ name: 'SimpleFOCGenerator', version: '1.0.0' },
+		{ name: 'SimpleFOCGenerator', version: VERSION },
 		{
 			instructions: [
 				'SimpleFOCGenerator generates ready-to-use Arduino C++ code for the SimpleFOC library (v2.4.0 API): BLDC, stepper and hybrid stepper motors, PWM drivers, sensors, current sensing, motion/torque control and FOC modulation.',

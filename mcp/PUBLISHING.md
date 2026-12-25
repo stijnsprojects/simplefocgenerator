@@ -132,18 +132,19 @@ The workflow file has to be on the default branch (commit it with the other chan
    - installs with `npm ci`,
    - runs `scripts/check-release.mjs <tag version>` and fails if the tag does not match
      `package.json` or any metadata is out of sync,
-   - runs `npm publish --dry-run` to build and verify the tarball,
-   - runs `npm publish` using Trusted Publishing (OIDC, `id-token: write`); `prepack` syncs
-     `lib/codegen.js` first and provenance is generated automatically.
+   - runs `npm pack --dry-run` to build and verify the tarball (runs `prepack`, lists the files),
+   - runs `npm publish` using Trusted Publishing (OIDC, `id-token: write`); `prepublishOnly`
+     re-checks the metadata, `prepack` syncs `lib/codegen.js` and provenance is generated
+     automatically.
 5. Verify that <https://www.npmjs.com/package/simplefocgenerator-mcp> shows the new version
    and a provenance badge, and that `npx -y simplefocgenerator-mcp@latest` works.
 
 ### Manual workflow run (before tagging)
 
-**Actions → Publish MCP server to npm → Run workflow** builds and verifies the package with
-`npm publish --dry-run` (`dry_run` is checked by default) and changes nothing on npm. Untick
-`dry_run` to publish the current `mcp/package.json` version directly (only works if that
-version is not on npm yet).
+**Actions → Publish MCP server to npm → Run workflow** checks the metadata and builds and
+verifies the package with `npm pack --dry-run` (`dry_run` is checked by default) and changes
+nothing on npm. Untick `dry_run` to publish the current `mcp/package.json` version directly
+(only works if that version is not on npm yet).
 
 ### Without GitHub Actions
 

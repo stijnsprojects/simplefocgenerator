@@ -44,8 +44,8 @@ jobs:
             node scripts/check-release.mjs
           fi
 
-      - name: Build and verify package (npm publish --dry-run)
-        run: npm publish --dry-run
+      - name: Build and verify package (npm pack --dry-run)
+        run: npm pack --dry-run
 
       - name: Publish to npm
         if: github.event_name == 'push' || inputs.dry_run == false
